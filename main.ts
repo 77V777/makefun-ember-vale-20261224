@@ -1,3 +1,8 @@
+// Ember Vale entry point, adapted by the entrant from the kit starter:
+// hands the Ember Vale game (game/) and its screenshots to /output with a
+// dossier the judge reads. The game itself lives in game/src/ (world.js
+// holds the vale's landmarks and quest route, render.js draws it, main.js
+// runs the loop); this file only packages it.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -23,6 +28,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+console.log('Ember Vale: packaging game/ and screenshots/ into', out);
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
